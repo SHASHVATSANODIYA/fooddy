@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { RootState } from '../store/store';
 import Layout from '@/components/Layout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChefHat, Clock, Truck, Star } from 'lucide-react';
 
 const Index = () => {
+  const { isAuthenticated } = useSelector((state: RootState) => state.auth);
   const features = [
     {
       icon: ChefHat,
@@ -41,9 +44,9 @@ const Index = () => {
             hot and fresh to your doorstep in minutes.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/menu">
+            <Link to={isAuthenticated ? "/menu" : "/login"}>
               <Button size="lg" className="rounded-full px-8">
-                Order Now
+                {isAuthenticated ? 'Order Now' : 'Sign In to Order'}
               </Button>
             </Link>
             <Link to="/menu">
